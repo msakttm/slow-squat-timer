@@ -655,8 +655,54 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      cursor: pointer;
+      flex-wrap: wrap;
+      gap: 8px;
       user-select: none;
+    }
+
+    .card-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .save-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--success-color);
+      background: var(--success-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      opacity: 0;
+      transform: translateY(2px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+    }
+
+    .save-indicator.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .btn-reset-mode {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-reset-mode:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-dark);
     }
 
     .card-title {
@@ -1046,7 +1092,10 @@
           </svg>
           カスタマイズ設定
         </h2>
-        <span style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">体力に合わせて調整できます</span>
+        <div class="card-header-actions">
+          <span class="save-indicator" id="save-indicator" aria-live="polite">✓ 保存しました</span>
+          <button id="btn-reset-mode" class="btn-reset-mode" type="button">この種目を初期値に戻す</button>
+        </div>
       </div>
 
       <div class="settings-grid">
@@ -1307,6 +1356,8 @@
     };
 
     // --- アプリ状態 ---
+    const STORAGE_KEY = 'slowSquatApp_settings_v1';
+
     const state = {
       modeId: 'basic',
       settings: {
@@ -1315,8 +1366,10 @@
         phaseSec: 4,
         restSec: 30
       },
+      savedPerMode: {}, // 種目ごとの設定を保持
       sfxEnabled: true,
       voiceEnabled: true,
+      saveToastTimer: null,
 
       // status: 'idle' | 'prep' | 'active' | 'rest' | 'finished'
       status: 'idle',
@@ -1377,12 +1430,118 @@
       valPhaseSec: document.getElementById('val-phaseSec'),
       valRestSec: document.getElementById('val-restSec'),
       stepBtns: document.querySelectorAll('.step-btn'),
+      saveIndicator: document.getElementById('save-indicator'),
+      btnResetMode: document.getElementById('btn-reset-mode'),
       guideTitle: document.getElementById('guide-title'),
       guideRec: document.getElementById('guide-rec'),
       guideList: document.getElementById('guide-list')
     };
 
     const RING_CIRCUMFERENCE = 2 * Math.PI * 78; // 490.088
+
+    // =========================================================================
+    // Storage Engine (localStorage with safe try-catch)
+    // =========================================================================
+    const SETTING_LIMITS = {
+      reps:     { min: 1,  max: 15 },
+      sets:     { min: 1,  max: 5  },
+      phaseSec: { min: 3,  max: 6  },
+      restSec:  { min: 15, max: 60 }
+    };
+
+    function getModeDefaults(modeId) {
+      const mode = MODES[modeId] || MODES.basic;
+      return {
+        reps: mode.defaultReps,
+        sets: mode.defaultSets,
+        phaseSec: 4,
+        restSec: 30
+      };
+    }
+
+    function clampSetting(key, val, fallback) {
+      const num = Number(val);
+      if (!Number.isFinite(num)) return fallback;
+      const lim = SETTING_LIMITS[key];
+      return Math.max(lim.min, Math.min(lim.max, Math.round(num)));
+    }
+
+    function showSaveIndicator(message = '✓ 保存しました') {
+      if (!els.saveIndicator) return;
+      els.saveIndicator.textContent = message;
+      els.saveIndicator.classList.add('visible');
+      if (state.saveToastTimer) {
+        clearTimeout(state.saveToastTimer);
+      }
+      state.saveToastTimer = setTimeout(() => {
+        els.saveIndicator.classList.remove('visible');
+      }, 1600);
+    }
+
+    function saveData(showToast = true, customMessage) {
+      try {
+        // 現在の種目の設定をマップに反映
+        state.savedPerMode[state.modeId] = { ...state.settings };
+
+        const payload = {
+          lastMode: state.modeId,
+          sfxEnabled: state.sfxEnabled,
+          voiceEnabled: state.voiceEnabled,
+          perMode: state.savedPerMode
+        };
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        if (showToast) {
+          showSaveIndicator(customMessage || '✓ 保存しました');
+        }
+      } catch (e) {
+        // プライベートブラウズやストレージ制限時は静かにスキップ
+      }
+    }
+
+    function loadSavedData() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (!data || typeof data !== 'object') return;
+
+        if (typeof data.sfxEnabled === 'boolean') {
+          state.sfxEnabled = data.sfxEnabled;
+        }
+        if (typeof data.voiceEnabled === 'boolean') {
+          state.voiceEnabled = data.voiceEnabled;
+        }
+        if (data.perMode && typeof data.perMode === 'object') {
+          Object.keys(MODES).forEach(mId => {
+            const saved = data.perMode[mId];
+            if (saved && typeof saved === 'object') {
+              const def = getModeDefaults(mId);
+              state.savedPerMode[mId] = {
+                reps: clampSetting('reps', saved.reps, def.reps),
+                sets: clampSetting('sets', saved.sets, def.sets),
+                phaseSec: clampSetting('phaseSec', saved.phaseSec, def.phaseSec),
+                restSec: clampSetting('restSec', saved.restSec, def.restSec)
+              };
+            }
+          });
+        }
+        if (data.lastMode && MODES[data.lastMode]) {
+          state.modeId = data.lastMode;
+        }
+      } catch (e) {
+        // 読み込み失敗時はデフォルト値を使用
+      }
+    }
+
+    function updateAudioButtonsUI() {
+      els.btnSfx.classList.toggle('active', state.sfxEnabled);
+      els.btnSfx.setAttribute('aria-pressed', String(state.sfxEnabled));
+      els.btnSfx.querySelector('span').textContent = state.sfxEnabled ? '効果音 ON' : '効果音 OFF';
+
+      els.btnVoice.classList.toggle('active', state.voiceEnabled);
+      els.btnVoice.setAttribute('aria-pressed', String(state.voiceEnabled));
+      els.btnVoice.querySelector('span').textContent = state.voiceEnabled ? '音声 ON' : '音声 OFF';
+    }
 
     // =========================================================================
     // Audio Engine (Web Audio API & Web Speech API)
@@ -1796,16 +1955,16 @@
     // =========================================================================
     // Core Training State Machine & Animation Loop
     // =========================================================================
-    function selectMode(modeId) {
+    function selectMode(modeId, shouldSave = true) {
       if (!MODES[modeId]) return;
       stopWorkout(true);
 
       state.modeId = modeId;
       const mode = MODES[modeId];
 
-      // デフォルトの回数・セット数を自動切替
-      state.settings.reps = mode.defaultReps;
-      state.settings.sets = mode.defaultSets;
+      // 種目ごとの保存済み設定があれば復元、なければデフォルト推奨値を使用
+      const savedForMode = state.savedPerMode[modeId];
+      state.settings = savedForMode ? { ...savedForMode } : getModeDefaults(modeId);
       state.currentDepth = mode.startDepth;
 
       els.modeBtns.forEach(btn => {
@@ -1814,123 +1973,9 @@
 
       updateGuideSection();
       resetToIdleUI();
-    }
 
-    function resetToIdleUI() {
-      const mode = MODES[state.modeId];
-      state.status = 'idle';
-      state.isPaused = false;
-      state.currentSet = 1;
-      state.currentRep = 1;
-      state.phaseIndex = 0;
-      state.currentDepth = mode.startDepth;
-      state.pausedElapsed = 0;
-      state.lastSpokenSec = -1;
-
-      setBodyPhaseClass('inhale');
-      els.dispPhaseBadge.textContent = '待機中';
-      els.breathText.textContent = '準備ができたらスタート';
-      els.arrowIndicator.classList.remove('visible');
-      els.svgBreathBubble.setAttribute('opacity', '0');
-      els.finishBanner.classList.remove('visible');
-      els.btnSkip.classList.remove('visible');
-
-      els.dispCount.textContent = state.settings.phaseSec;
-      els.dispUnit.textContent = '秒 / 1フェーズ';
-      els.dispInstTitle.textContent = 'スタートを押して開始';
-      els.dispInstSub.textContent = mode.id === 'chair'
-        ? 'イスに浅く座り、両手をひざについて準備しましょう'
-        : '足を肩幅に開き、呼吸を整えて準備しましょう';
-
-      setRingProgress(0);
-      updateBreathVisuals('inhale', 0.25);
-      renderCharacter(state.modeId, state.currentDepth);
-      updateStatusDisplay();
-      updateStartButtonUI();
-    }
-
-    function stopWorkout(silent = false) {
-      if (state.rafId) {
-        cancelAnimationFrame(state.rafId);
-        state.rafId = null;
-      }
-      if (!silent) stopSpeech();
-    }
-
-    function startPrepPhase() {
-      ensureAudioContext();
-      stopWorkout(true);
-
-      const mode = MODES[state.modeId];
-      state.status = 'prep';
-      state.isPaused = false;
-      state.currentSet = 1;
-      state.currentRep = 1;
-      state.phaseIndex = 0;
-      state.currentDepth = mode.startDepth;
-      state.phaseStartTime = performance.now();
-      state.pausedElapsed = 0;
-      state.lastSpokenSec = -1;
-      state.totalWorkoutStartTime = performance.now();
-
-      els.finishBanner.classList.remove('visible');
-      els.btnSkip.classList.remove('visible');
-      els.arrowIndicator.classList.remove('visible');
-      els.svgBreathBubble.setAttribute('opacity', '0');
-
-      setBodyPhaseClass('prep');
-      els.dispPhaseBadge.textContent = '準備カウント';
-      els.breathText.textContent = '姿勢を整えてください';
-      els.dispUnit.textContent = 'まもなく開始';
-      els.dispInstTitle.textContent = '準備してください！';
-      els.dispInstSub.textContent = '3秒後にスタートします';
-
-      renderCharacter(state.modeId, state.currentDepth);
-      updateStatusDisplay();
-      updateStartButtonUI();
-
-      speak('準備してください');
-      state.rafId = requestAnimationFrame(loop);
-    }
-
-    function startActivePhase(phaseIndex) {
-      const mode = MODES[state.modeId];
-      const phase = mode.phases[phaseIndex];
-
-      state.status = 'active';
-      state.phaseIndex = phaseIndex;
-      state.phaseStartTime = performance.now();
-      state.pausedElapsed = 0;
-      state.lastSpokenSec = 1;
-
-      setBodyPhaseClass(phase.breath);
-      els.dispPhaseBadge.textContent = phase.breath === 'inhale' ? '息を吸う（スー）' : '息を吐く（フー）';
-      els.breathText.textContent = phase.breathShort;
-      els.dispUnit.textContent = `/ ${state.settings.phaseSec} 秒`;
-      els.dispInstTitle.textContent = phase.label;
-      els.dispInstSub.textContent = phase.sub;
-
-      // Arrow indicator
-      els.arrowIndicator.classList.add('visible');
-      els.arrowLabel.textContent = phase.arrowText;
-      els.arrowSvg.style.transform = phase.arrowDir === 'up' ? 'rotate(180deg)' : 'rotate(0deg)';
-
-      // Speech bubble
-      els.svgBreathBubble.setAttribute('opacity', '1');
-      els.bubbleText.textContent = phase.bubble;
-
-      els.btnSkip.classList.remove('visible');
-      updateStatusDisplay();
-
-      popCountNumber(1);
-      playPhaseChime(phase.breath);
-
-      // Voice guidance
-      const isLastRepFirstPhase = (state.currentRep === state.settings.reps && phaseIndex === 0 && state.settings.reps > 1);
-      if (isLastRepFirstPhase) {
-        speak(`あと1回、${phase.voiceStart}`);
-      } else {
-        speak(phase.voiceStart);
+      if (shouldSave) {
+        saveData(false);
       }
     }
 
@@ -2158,45 +2203,54 @@
     // Audio Toggles
     els.btnSfx.addEventListener('click', () => {
       state.sfxEnabled = !state.sfxEnabled;
-      els.btnSfx.classList.toggle('active', state.sfxEnabled);
-      els.btnSfx.setAttribute('aria-pressed', String(state.sfxEnabled));
-      els.btnSfx.querySelector('span').textContent = state.sfxEnabled ? '効果音 ON' : '効果音 OFF';
+      updateAudioButtonsUI();
       if (state.sfxEnabled) playTickSound(false);
+      saveData(true);
     });
 
     els.btnVoice.addEventListener('click', () => {
       state.voiceEnabled = !state.voiceEnabled;
-      els.btnVoice.classList.toggle('active', state.voiceEnabled);
-      els.btnVoice.setAttribute('aria-pressed', String(state.voiceEnabled));
-      els.btnVoice.querySelector('span').textContent = state.voiceEnabled ? '音声 ON' : '音声 OFF';
+      updateAudioButtonsUI();
       if (!state.voiceEnabled) stopSpeech();
+      saveData(true);
     });
 
     // Settings Steppers
-    const SETTING_LIMITS = {
-      reps:     { min: 1,  max: 15 },
-      sets:     { min: 1,  max: 5  },
-      phaseSec: { min: 3,  max: 6  },
-      restSec:  { min: 15, max: 60 }
-    };
-
     els.stepBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         const key = btn.dataset.setting;
         const delta = Number(btn.dataset.delta);
         const lim = SETTING_LIMITS[key];
         const nextVal = Math.max(lim.min, Math.min(lim.max, state.settings[key] + delta));
+        if (nextVal === state.settings[key]) return;
         state.settings[key] = nextVal;
 
         if (state.status === 'idle') {
           els.dispCount.textContent = state.settings.phaseSec;
         }
         updateStatusDisplay();
+        saveData(true);
       });
     });
 
-    // --- 初期レンダリング ---
-    selectMode('basic');
+    // Reset Current Mode Settings to Default
+    els.btnResetMode.addEventListener('click', () => {
+      state.settings = getModeDefaults(state.modeId);
+      if (state.status === 'idle') {
+        els.dispCount.textContent = state.settings.phaseSec;
+      }
+      updateStatusDisplay();
+      saveData(true, '✓ 初期値に戻しました');
+    });
+
+    // --- 初期化（保存データの復元＆レンダリング） ---
+    function initApp() {
+      loadSavedData();
+      updateAudioButtonsUI();
+      selectMode(state.modeId, false);
+    }
+
+    initApp();
   </script>
 </body>
 </html>
