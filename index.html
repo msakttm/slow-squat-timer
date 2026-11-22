@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>スロースクワット・タイマー｜いのちのスクワット実践ガイド</title>
   <style>
     /* ==========================================================================
@@ -17,7 +17,7 @@
       --border-light: #e2e8f0;
 
       /* Phase Theme Colors (Dynamic) */
-      --accent: #0d9488;         /* Default / Inhale (Teal) */
+      --accent: #0d9488;
       --accent-soft: #e6f7f5;
       --accent-border: #99f6e4;
       --accent-dark: #0f766e;
@@ -45,7 +45,6 @@
       --radius-md: 14px;
       --radius-sm: 10px;
       --shadow-card: 0 8px 28px rgba(15, 23, 42, 0.06);
-      --shadow-btn: 0 4px 12px rgba(15, 23, 42, 0.08);
       --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
@@ -55,14 +54,24 @@
       padding: 0;
     }
 
+    html {
+      height: auto;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-      min-height: 100vh;
-      padding: 16px 12px 48px;
+      min-height: 100dvh;
+      height: auto;
+      overflow-x: hidden;
+      overflow-y: auto;
+      padding: 16px 12px calc(72px + env(safe-area-inset-bottom, 0px));
     }
 
     /* Phase Body Modifiers */
@@ -98,6 +107,7 @@
     }
 
     .app-container {
+      width: 100%;
       max-width: 860px;
       margin: 0 auto;
       display: flex;
@@ -159,7 +169,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 13px;
+      padding: 9px 14px;
       border-radius: 999px;
       border: 1.5px solid var(--border-light);
       background: var(--bg-card);
@@ -169,6 +179,7 @@
       cursor: pointer;
       transition: var(--transition);
       user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .toggle-pill:hover {
@@ -214,8 +225,7 @@
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
       cursor: pointer;
       transition: var(--transition);
-      position: relative;
-      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .mode-btn:hover {
@@ -568,6 +578,7 @@
       transition: var(--transition);
       min-height: 48px;
       user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .btn:active {
@@ -641,14 +652,14 @@
     }
 
     /* ==========================================================================
-       Settings Panel (Compact Accordion / Card)
+       Card Common (Settings & Form Guide)
        ========================================================================== */
     .card {
       background: var(--bg-card);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-card);
       border: 1px solid var(--border-light);
-      padding: 16px 20px;
+      padding: 18px 20px;
     }
 
     .card-header {
@@ -688,15 +699,16 @@
     }
 
     .btn-reset-mode {
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--text-muted);
       background: var(--bg-page);
       border: 1px solid var(--border-light);
-      padding: 5px 10px;
+      padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
       transition: var(--transition);
+      -webkit-tap-highlight-color: transparent;
     }
 
     .btn-reset-mode:hover {
@@ -706,7 +718,7 @@
     }
 
     .card-title {
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       font-weight: 800;
       color: var(--text-main);
       display: flex;
@@ -751,8 +763,8 @@
     }
 
     .step-btn {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 8px;
       border: 1px solid var(--border-light);
       background: var(--bg-card);
@@ -764,6 +776,7 @@
       align-items: center;
       justify-content: center;
       transition: var(--transition);
+      -webkit-tap-highlight-color: transparent;
     }
 
     .step-btn:hover:not(:disabled) {
@@ -785,13 +798,13 @@
     }
 
     /* ==========================================================================
-       Form Points & Guide Section
+       Form Points & Always-Visible Guide Section
        ========================================================================== */
     .core-points {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin: 12px 0 16px;
+      margin: 12px 0 18px;
     }
 
     @media (max-width: 600px) {
@@ -808,7 +821,7 @@
       border-radius: var(--radius-sm);
       background: var(--bg-page);
       border: 1px solid var(--border-light);
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: var(--text-main);
     }
@@ -829,9 +842,10 @@
 
     .mode-guide-box {
       background: #f8fafc;
+      border: 1px solid var(--border-light);
       border-left: 4px solid var(--accent);
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-      padding: 14px 16px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 16px 18px;
     }
 
     .mode-guide-header {
@@ -840,11 +854,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 12px;
     }
 
     .mode-guide-name {
-      font-size: 0.96rem;
+      font-size: 1rem;
       font-weight: 800;
       color: var(--text-main);
     }
@@ -852,27 +866,80 @@
     .mode-guide-rec {
       font-size: 0.76rem;
       font-weight: 700;
-      padding: 3px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent-dark);
+      border: 1px solid var(--accent-border);
     }
 
-    .mode-guide-list {
+    .guide-steps {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      font-size: 0.85rem;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .guide-step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    .guide-step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      color: var(--accent-dark);
+      font-size: 0.74rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .guide-point-box {
+      background: #ffffff;
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .guide-point-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: #fff;
+      background: var(--accent);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .guide-point-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.84rem;
       color: var(--text-muted);
     }
 
-    .mode-guide-list li {
+    .guide-point-list li {
       position: relative;
-      padding-left: 16px;
+      padding-left: 14px;
     }
 
-    .mode-guide-list li::before {
+    .guide-point-list li::before {
       content: "•";
       position: absolute;
       left: 0;
@@ -882,9 +949,9 @@
 
     .footer-note {
       text-align: center;
-      font-size: 0.75rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
-      margin-top: 4px;
+      padding: 6px 8px 16px;
     }
   </style>
 </head>
@@ -996,7 +1063,7 @@
 
             <!-- Floor & Guide Line -->
             <line x1="24" y1="280" x2="336" y2="280" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"></line>
-            <!-- Subtle Parallel Thigh Reference Line -->
+            <!-- Parallel Thigh Reference Line -->
             <line id="parallel-guide" x1="80" y1="212" x2="280" y2="212" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.55"></line>
 
             <!-- Breathing Visual Aura -->
@@ -1005,15 +1072,10 @@
 
             <!-- Chair Graphic (Visible only in Chair Mode) -->
             <g id="svg-chair" style="display: none;">
-              <!-- Back legs -->
               <line x1="268" y1="216" x2="268" y2="280" stroke="#64748b" stroke-width="5" stroke-linecap="round"></line>
-              <!-- Front legs -->
               <line x1="208" y1="216" x2="208" y2="280" stroke="#64748b" stroke-width="5" stroke-linecap="round"></line>
-              <!-- Backrest support -->
               <line x1="268" y1="216" x2="276" y2="124" stroke="#64748b" stroke-width="5" stroke-linecap="round"></line>
-              <!-- Backrest cushion -->
               <rect x="266" y="118" width="14" height="46" rx="5" fill="#f59e0b" stroke="#d97706" stroke-width="2" transform="rotate(6 273 141)"></rect>
-              <!-- Seat cushion -->
               <rect x="200" y="208" width="76" height="12" rx="6" fill="#0d9488" stroke="#0f766e" stroke-width="2"></rect>
             </g>
 
@@ -1137,16 +1199,17 @@
       </div>
     </section>
 
-    <!-- ==================== Form Points & Guide ==================== -->
-    <section class="card" aria-label="フォームのポイントとやり方">
+    <!-- ==================== Form Points & Always-Visible Guide ==================== -->
+    <section class="card" id="guide-section" aria-label="やり方とフォームのポイント">
       <h2 class="card-title">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
           <polyline points="22 4 12 14.01 9 11.01"></polyline>
         </svg>
-        スロースクワット 基本の3大ポイント
+        やり方・フォームのポイント（共通3大POINT）
       </h2>
 
+      <!-- 共通POINT -->
       <div class="core-points">
         <div class="core-point-badge">
           <span class="core-num">1</span>
@@ -1162,12 +1225,19 @@
         </div>
       </div>
 
+      <!-- 選択種目ごとのやり方（手順）＆POINT -->
       <div class="mode-guide-box">
         <div class="mode-guide-header">
           <span class="mode-guide-name" id="guide-title">基本のスロースクワットのやり方</span>
-          <span class="mode-guide-rec" id="guide-rec">目安：1日3セットを週2〜3回（5〜8回で1セット）</span>
+          <span class="mode-guide-rec" id="guide-rec">推奨ペース：1日3セットを週2〜3回（5〜8回で1セット）</span>
         </div>
-        <ul class="mode-guide-list" id="guide-list"></ul>
+
+        <ol class="guide-steps" id="guide-steps"></ol>
+
+        <div class="guide-point-box">
+          <span class="guide-point-label">POINT</span>
+          <ul class="guide-point-list" id="guide-points"></ul>
+        </div>
       </div>
     </section>
 
@@ -1181,14 +1251,14 @@
      * =========================================================================
      */
 
-    // --- 種目マスターデータ ---
+    // --- 種目マスターデータ（『いのちのスクワット』準拠） ---
     const MODES = {
       basic: {
         id: 'basic',
         name: '基本のスロースクワット',
         defaultReps: 5,
         defaultSets: 3,
-        recommended: '目安：1日3セットを週2〜3回（5〜8回で1セット）',
+        recommended: '推奨ペース：1日3セットを週2〜3回（5〜8回で1セット）',
         // depth: 0 = 立ち上がり（ひざ伸ばしきらない）, 1 = 腰を落とした状態
         startDepth: 0,
         phases: [
@@ -1219,11 +1289,14 @@
             toDepth: 0
           }
         ],
+        steps: [
+          '足を肩幅に開き、つま先は少しだけ外側に開きます。股関節に手の甲を当て、やや腰を落として構えます。',
+          '手をおなかと太ももで挟むように（自然と前傾姿勢になります）、息を吸いながらゆっくり4秒かけて太ももと床が平行になるまで腰を落とします。',
+          '息を吐きながらゆっくり4秒かけて腰を上げます。ひざを伸ばしきらずに、次の回数へ移ります。'
+        ],
         points: [
-          '足を肩幅に開き、つま先は少しだけ外側に開きます。',
-          '股関節に手の甲を当て、やや腰を落とした姿勢からスタートします。',
-          '手をおなかと太ももで挟むように、自然に前傾しながら4秒かけて腰を落とします（できる範囲でOK）。',
-          '4秒かけて腰を上げ、ひざを伸ばしきらずに次の回数へ移ります。'
+          '太ももと床が平行になるまで落とせない場合は、無理せずできるところまででOKです。',
+          '立ち上がったときにひざを伸ばしきらないことで、筋肉に力を入れ続け、軽い負荷でも高い効果が得られます。'
         ]
       },
       chair: {
@@ -1231,8 +1304,8 @@
         name: 'イスから立つだけスロースクワット',
         defaultReps: 3,
         defaultSets: 1,
-        recommended: '目安：1日1セットから週2〜3回（1〜3回で1セット）',
-        // 椅子に座った状態からスタート！
+        recommended: '推奨ペース：1日1セットから週2〜3回（1〜3回で1セット）',
+        // イスに座った状態からスタート
         startDepth: 1,
         phases: [
           {
@@ -1262,11 +1335,13 @@
             toDepth: 1
           }
         ],
+        steps: [
+          'イスに浅く腰かけ、両手をひざにつきます。体を前に傾けて、息を吐きながらゆっくり4秒かけて立ち上がります。',
+          'ひざが伸びきる手前で止め、ひざに手をついたまま、息を吸いながらゆっくり4秒かけて腰を落としていきます。'
+        ],
         points: [
-          'イスに浅く腰かけ、両手をひざについた姿勢からスタートします。',
-          '体を少し前に傾け、息を吐きながら4秒かけて立ち上がります。ひざは伸ばしきりません。',
-          'ひざに手をついたまま、息を吸いながら4秒かけて腰を下ろします。',
-          'お尻がイスに軽く触れたら座り込まず、すぐ次の立ち上がりに移るのがベストです。'
+          '体力に自信がない人向きです。回数は少なめから始め、慣れたら徐々に回数やセット数を増やしましょう。',
+          '腰を下ろしたらイスに座り込まず、お尻が軽く触れたらすぐ立ち上がるのがベストです。'
         ]
       },
       sumo: {
@@ -1274,7 +1349,7 @@
         name: 'すもうスクワット',
         defaultReps: 5,
         defaultSets: 3,
-        recommended: '目安：1日3セットを週2〜3回（5〜8回で1セット）',
+        recommended: '推奨ペース：1日3セットを週2〜3回（5〜8回で1セット）',
         startDepth: 0,
         phases: [
           {
@@ -1304,11 +1379,14 @@
             toDepth: 0
           }
         ],
+        steps: [
+          '足を肩幅の1.5〜2倍（約80cm幅）に大きく開いて立ち、両手を前方に突き出します。',
+          '息を吸いながら、ゆっくり4秒かけて腰を落としていきます。',
+          '息を吐きながら、ゆっくり4秒かけて腰を上げていきます。立ち上がるときはひざを伸ばしきりません。'
+        ],
         points: [
-          '足を肩幅の1.5〜2倍（約80cm幅）に大きく開き、つま先を外側に向けます。',
-          '両手を前方にまっすぐ突き出した状態で、4秒かけてゆっくり腰を落とします。',
-          'ひざや足首への負担が少なく、内ももにもしっかり効かせられます。',
-          '立ち上がるときは、ひざが伸びきる手前で止めて繰り返します。'
+          'ひざ・足首に不安がある人向きです。足幅を広げることで関節への負担をやわらげながら内ももも鍛えられます。',
+          'つま先とひざが同じ方向（やや外側）を向くように意識しましょう。'
         ]
       },
       split: {
@@ -1316,14 +1394,14 @@
         name: 'スプリットスロースクワット',
         defaultReps: 5,
         defaultSets: 3,
-        recommended: '目安：1日3セットを週2〜3回（5〜8回で1セット）',
+        recommended: '推奨ペース：1日3セットを週2〜3回（5〜8回で1セット）',
         startDepth: 0,
         phases: [
           {
             type: 'down',
             breath: 'inhale',
             label: 'ゆっくり腰を落とす',
-            sub: '息を吸いながら（スー）前脚の太ももが床と平行まで',
+            sub: '息を吸いながら（スー）前側の足が床と平行まで',
             breathShort: 'スー（息を吸う）',
             bubble: 'スー…',
             arrowDir: 'down',
@@ -1346,11 +1424,14 @@
             toDepth: 0
           }
         ],
+        steps: [
+          '足を前後に開脚して立ち、両手は腰に当て、少しひざを曲げて構えます。',
+          '息を吸いながら、ゆっくり4秒かけて前側の太ももが床と平行になるまで腰を下ろします。',
+          '息を吐きながら、ゆっくり4秒かけて立ち上がります。ひざを伸ばしきらずに繰り返します。'
+        ],
         points: [
-          '足を前後に大きく開脚して立ち、両手は腰に当て、少しひざを曲げます。',
-          '上半身をまっすぐ保ったまま、前側の太ももが床と平行になるまで4秒かけて腰を下ろします。',
-          '4秒かけてゆっくり立ち上がり、ひざを伸ばしきらずに繰り返します。',
-          'セットごとに前後の足を入れ替えるとバランスよく鍛えられます。'
+          '上級者向きの種目です。上半身が前に倒れすぎないよう、背筋をまっすぐ保って真下に腰を下ろしましょう。',
+          'セットごとに前後の足を入れ替えると、左右バランスよく鍛えられます。'
         ]
       }
     };
@@ -1366,7 +1447,7 @@
         phaseSec: 4,
         restSec: 30
       },
-      savedPerMode: {}, // 種目ごとの設定を保持
+      savedPerMode: {},
       sfxEnabled: true,
       voiceEnabled: true,
       saveToastTimer: null,
@@ -1377,7 +1458,7 @@
 
       currentSet: 1,
       currentRep: 1,
-      phaseIndex: 0, // 0 or 1
+      phaseIndex: 0,
 
       // Timing
       phaseStartTime: 0,
@@ -1434,10 +1515,11 @@
       btnResetMode: document.getElementById('btn-reset-mode'),
       guideTitle: document.getElementById('guide-title'),
       guideRec: document.getElementById('guide-rec'),
-      guideList: document.getElementById('guide-list')
+      guideSteps: document.getElementById('guide-steps'),
+      guidePoints: document.getElementById('guide-points')
     };
 
-    const RING_CIRCUMFERENCE = 2 * Math.PI * 78; // 490.088
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 78;
 
     // =========================================================================
     // Storage Engine (localStorage with safe try-catch)
@@ -1480,7 +1562,6 @@
 
     function saveData(showToast = true, customMessage) {
       try {
-        // 現在の種目の設定をマップに反映
         state.savedPerMode[state.modeId] = { ...state.settings };
 
         const payload = {
@@ -1494,7 +1575,7 @@
           showSaveIndicator(customMessage || '✓ 保存しました');
         }
       } catch (e) {
-        // プライベートブラウズやストレージ制限時は静かにスキップ
+        // Safariプライベートブラウズ等でlocalStorageが使えない場合は安全に無視
       }
     }
 
@@ -1560,9 +1641,6 @@
       }
     }
 
-    /**
-     * 心地よいトーンを再生
-     */
     function playTone(freq, duration = 0.14, type = 'sine', volume = 0.16, delay = 0) {
       if (!state.sfxEnabled) return;
       try {
@@ -1596,11 +1674,9 @@
 
     function playPhaseChime(breathType) {
       if (breathType === 'inhale') {
-        // 落ち着いた上昇2音 (C5 -> E5)
         playTone(523.25, 0.18, 'sine', 0.15, 0);
         playTone(659.25, 0.24, 'sine', 0.14, 0.09);
       } else {
-        // 温かみのある和音 (D5 -> G5)
         playTone(587.33, 0.18, 'sine', 0.15, 0);
         playTone(783.99, 0.24, 'sine', 0.14, 0.09);
       }
@@ -1613,9 +1689,6 @@
       });
     }
 
-    /**
-     * 日本語音声ガイド（ブラウザ非対応時は静かに無視）
-     */
     function speak(text, rate = 1.15) {
       if (!state.voiceEnabled) return;
       if (!('speechSynthesis' in window)) return;
@@ -1647,23 +1720,16 @@
       return a + (b - a) * t;
     }
 
-    /**
-     * 滑らかなイージング（切り返しが自然で「ゆっくりなめらか」に見える）
-     */
     function smoothStep(t) {
       const clamped = Math.max(0, Math.min(1, t));
       return 0.5 - 0.5 * Math.cos(Math.PI * clamped);
     }
 
-    /**
-     * 選択中の種目と depth (0=高い位置, 1=低い位置) に応じてSVG人物を描画
-     */
     function renderCharacter(modeId, depth) {
       const d = Math.max(0, Math.min(1, depth));
       els.svgChair.style.display = modeId === 'chair' ? 'block' : 'none';
       els.parallelGuide.style.opacity = modeId === 'sumo' ? '0.35' : '0.55';
 
-      // 共通カラーパレット
       const cSkin = '#fdd4b6';
       const cHair = '#475569';
       const cShirt = '#0d9488';
@@ -1675,40 +1741,28 @@
       let html = '';
 
       if (modeId === 'basic') {
-        // 横向き（左向き）：股関節に手の甲を当て、前傾しながら太ももが床と平行まで下ろす
         const ankle = { x: 186, y: 272 };
         const knee  = { x: lerp(168, 146, d), y: lerp(212, 212, d) };
         const hip   = { x: lerp(196, 214, d), y: lerp(158, 212, d) };
         const shldr = { x: lerp(176, 152, d), y: lerp(96, 148, d) };
         const head  = { x: shldr.x - lerp(4, 10, d), y: shldr.y - 25 };
 
-        // 股関節の少し前（お腹と太ももの間）に手を当てる
         const hand  = { x: hip.x - 16, y: hip.y + 2 };
         const elbow = { x: lerp(194, 186, d), y: lerp(136, 178, d) };
 
         html = `
-          <!-- Back Leg (subtle depth) -->
           <path d="M ${hip.x + 6} ${hip.y} L ${knee.x + 10} ${knee.y} L ${ankle.x + 10} ${ankle.y}"
                 fill="none" stroke="${cPantsBack}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
           <ellipse cx="${ankle.x + 2}" cy="${ankle.y + 4}" rx="13" ry="5.5" fill="${cShoe}" opacity="0.65"/>
-
-          <!-- Front Leg -->
           <path d="M ${hip.x} ${hip.y} L ${knee.x} ${knee.y} L ${ankle.x} ${ankle.y}"
                 fill="none" stroke="${cPants}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Foot -->
           <ellipse cx="${ankle.x - 8}" cy="${ankle.y + 4}" rx="14" ry="6" fill="${cShoe}"/>
-
-          <!-- Torso -->
           <line x1="${hip.x}" y1="${hip.y - 2}" x2="${shldr.x}" y2="${shldr.y}"
                 stroke="${cShirt}" stroke-width="24" stroke-linecap="round"/>
-
-          <!-- Head & Face -->
           <circle cx="${head.x}" cy="${head.y}" r="18" fill="${cSkin}"/>
           <path d="M ${head.x - 14} ${head.y - 10} C ${head.x - 4} ${head.y - 24}, ${head.x + 20} ${head.y - 18}, ${head.x + 17} ${head.y + 2} C ${head.x + 10} ${head.y - 8}, ${head.x - 2} ${head.y - 8}, ${head.x - 14} ${head.y - 10} Z" fill="${cHair}"/>
           <circle cx="${head.x - 8}" cy="${head.y - 2}" r="2" fill="#1e293b"/>
           <path d="M ${head.x - 12} ${head.y + 6} Q ${head.x - 8} ${head.y + 9} ${head.x - 4} ${head.y + 6}" fill="none" stroke="#9a3412" stroke-width="1.6" stroke-linecap="round"/>
-
-          <!-- Arm (Hands on Hip Joint) -->
           <path d="M ${shldr.x + 2} ${shldr.y + 4} L ${elbow.x} ${elbow.y} L ${hand.x} ${hand.y}"
                 fill="none" stroke="${cSkin}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M ${shldr.x + 2} ${shldr.y + 4} L ${lerp(shldr.x + 2, elbow.x, 0.45)} ${lerp(shldr.y + 4, elbow.y, 0.45)}"
@@ -1718,39 +1772,28 @@
         updateBubblePos(head.x - 72, head.y - 22);
       }
       else if (modeId === 'chair') {
-        // イスから立つだけ（横向き・左向き）：両手をひざについて立ち上がり／イス直前まで下ろす
         const ankle = { x: 152, y: 272 };
         const knee  = { x: lerp(146, 144, d), y: lerp(210, 214, d) };
         const hip   = { x: lerp(180, 224, d), y: lerp(152, 203, d) };
         const shldr = { x: lerp(148, 174, d), y: lerp(96, 144, d) };
         const head  = { x: shldr.x - lerp(8, 10, d), y: shldr.y - 24 };
 
-        // 両手は常にひざの上
         const hand  = { x: knee.x + 2, y: knee.y - 4 };
         const elbow = { x: lerp(144, 162, d), y: lerp(154, 180, d) };
 
         html = `
-          <!-- Back Leg -->
           <path d="M ${hip.x + 5} ${hip.y} L ${knee.x + 9} ${knee.y} L ${ankle.x + 9} ${ankle.y}"
                 fill="none" stroke="${cPantsBack}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
           <ellipse cx="${ankle.x + 1}" cy="${ankle.y + 4}" rx="13" ry="5.5" fill="${cShoe}" opacity="0.6"/>
-
-          <!-- Front Leg -->
           <path d="M ${hip.x} ${hip.y} L ${knee.x} ${knee.y} L ${ankle.x} ${ankle.y}"
                 fill="none" stroke="${cPants}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
           <ellipse cx="${ankle.x - 8}" cy="${ankle.y + 4}" rx="14" ry="6" fill="${cShoe}"/>
-
-          <!-- Torso -->
           <line x1="${hip.x}" y1="${hip.y - 2}" x2="${shldr.x}" y2="${shldr.y}"
                 stroke="${cShirt}" stroke-width="24" stroke-linecap="round"/>
-
-          <!-- Head & Face -->
           <circle cx="${head.x}" cy="${head.y}" r="18" fill="${cSkin}"/>
           <path d="M ${head.x - 13} ${head.y - 10} C ${head.x - 2} ${head.y - 24}, ${head.x + 20} ${head.y - 17}, ${head.x + 17} ${head.y + 2} C ${head.x + 10} ${head.y - 8}, ${head.x - 2} ${head.y - 8}, ${head.x - 13} ${head.y - 10} Z" fill="${cHair}"/>
           <circle cx="${head.x - 8}" cy="${head.y - 1}" r="2" fill="#1e293b"/>
           <path d="M ${head.x - 12} ${head.y + 6} Q ${head.x - 8} ${head.y + 9} ${head.x - 4} ${head.y + 6}" fill="none" stroke="#9a3412" stroke-width="1.6" stroke-linecap="round"/>
-
-          <!-- Arm (Hands on Knees) -->
           <path d="M ${shldr.x} ${shldr.y + 4} L ${elbow.x} ${elbow.y} L ${hand.x} ${hand.y}"
                 fill="none" stroke="${cSkin}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M ${shldr.x} ${shldr.y + 4} L ${lerp(shldr.x, elbow.x, 0.45)} ${lerp(shldr.y + 4, elbow.y, 0.45)}"
@@ -1760,7 +1803,6 @@
         updateBubblePos(head.x - 74, head.y - 20);
       }
       else if (modeId === 'sumo') {
-        // すもうスクワット（正面向き）：足を肩幅の1.5〜2倍に開き、両手を前に伸ばして上下
         const cx = 180;
         const hipY = lerp(168, 218, d);
         const shldrY = hipY - 68;
@@ -1774,34 +1816,21 @@
         const hipR   = { x: cx + 18, y: hipY };
 
         html = `
-          <!-- Wide Stance Width Indicator -->
           <line x1="106" y1="292" x2="254" y2="292" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 3"/>
           <text x="180" y="304" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">肩幅の1.5〜2倍</text>
-
-          <!-- Left & Right Legs -->
           <path d="M ${hipL.x} ${hipL.y} L ${kneeL.x} ${kneeL.y} L ${ankleL.x} ${ankleL.y}"
                 fill="none" stroke="${cPants}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M ${hipR.x} ${hipR.y} L ${kneeR.x} ${kneeR.y} L ${ankleR.x} ${ankleR.y}"
                 fill="none" stroke="${cPants}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
-
-          <!-- Feet (pointed outward) -->
           <ellipse cx="${ankleL.x - 7}" cy="${ankleL.y + 4}" rx="13" ry="5.5" fill="${cShoe}"/>
           <ellipse cx="${ankleR.x + 7}" cy="${ankleR.y + 4}" rx="13" ry="5.5" fill="${cShoe}"/>
-
-          <!-- Pelvis / Shorts -->
           <rect x="${cx - 25}" y="${hipY - 12}" width="50" height="22" rx="10" fill="${cPants}"/>
-
-          <!-- Torso (Front View) -->
           <rect x="${cx - 24}" y="${shldrY - 4}" width="48" height="${hipY - shldrY - 2}" rx="14" fill="${cShirt}"/>
-
-          <!-- Head (Front View) -->
           <circle cx="${cx}" cy="${headY}" r="18" fill="${cSkin}"/>
           <path d="M ${cx - 18} ${headY - 4} C ${cx - 16} ${headY - 24}, ${cx + 16} ${headY - 24}, ${cx + 18} ${headY - 4} C ${cx + 10} ${headY - 12}, ${cx - 10} ${headY - 12}, ${cx - 18} ${headY - 4} Z" fill="${cHair}"/>
           <circle cx="${cx - 6}" cy="${headY - 1}" r="2" fill="#1e293b"/>
           <circle cx="${cx + 6}" cy="${headY - 1}" r="2" fill="#1e293b"/>
           <path d="M ${cx - 5} ${headY + 6} Q ${cx} ${headY + 10} ${cx + 5} ${headY + 6}" fill="none" stroke="#9a3412" stroke-width="1.6" stroke-linecap="round"/>
-
-          <!-- Arms Extended Forward (Foreshortened) -->
           <line x1="${cx - 26}" y1="${shldrY + 8}" x2="${cx - 34}" y2="${shldrY + 16}" stroke="${cShirtDark}" stroke-width="12" stroke-linecap="round"/>
           <line x1="${cx + 26}" y1="${shldrY + 8}" x2="${cx + 34}" y2="${shldrY + 16}" stroke="${cShirtDark}" stroke-width="12" stroke-linecap="round"/>
           <circle cx="${cx - 38}" cy="${shldrY + 19}" r="8" fill="${cSkin}" stroke="#e2a882" stroke-width="1.4"/>
@@ -1810,7 +1839,6 @@
         updateBubblePos(cx - 98, headY - 18);
       }
       else if (modeId === 'split') {
-        // スプリットスロースクワット（横向き・左向き）：前後開脚、腰に手を当てて真下に上下
         const frontAnkle = { x: 126, y: 272 };
         const backToe    = { x: 252, y: 274 };
 
@@ -1821,32 +1849,22 @@
         const frontKnee = { x: lerp(142, 122, d), y: lerp(212, 212, d) };
         const backKnee  = { x: lerp(216, 200, d), y: lerp(214, 260, d) };
 
-        // 腰に手を当てる
         const hand  = { x: hip.x + 2, y: hip.y - 10 };
         const elbow = { x: hip.x + 24, y: hip.y - 34 };
 
         html = `
-          <!-- Back Leg (Split behind, heel raised) -->
           <path d="M ${hip.x + 4} ${hip.y} L ${backKnee.x} ${backKnee.y} L ${backToe.x} ${backToe.y - 4}"
                 fill="none" stroke="${cPantsBack}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
           <ellipse cx="${backToe.x - 2}" cy="${backToe.y + 1}" rx="11" ry="5" fill="${cShoe}" opacity="0.75" transform="rotate(-24 ${backToe.x} ${backToe.y})"/>
-
-          <!-- Front Leg -->
           <path d="M ${hip.x - 2} ${hip.y} L ${frontKnee.x} ${frontKnee.y} L ${frontAnkle.x} ${frontAnkle.y}"
                 fill="none" stroke="${cPants}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
           <ellipse cx="${frontAnkle.x - 8}" cy="${frontAnkle.y + 4}" rx="14" ry="6" fill="${cShoe}"/>
-
-          <!-- Torso (Upright) -->
           <line x1="${hip.x}" y1="${hip.y - 2}" x2="${shldr.x}" y2="${shldr.y}"
                 stroke="${cShirt}" stroke-width="24" stroke-linecap="round"/>
-
-          <!-- Head & Face -->
           <circle cx="${head.x}" cy="${head.y}" r="18" fill="${cSkin}"/>
           <path d="M ${head.x - 14} ${head.y - 10} C ${head.x - 4} ${head.y - 24}, ${head.x + 20} ${head.y - 18}, ${head.x + 17} ${head.y + 2} C ${head.x + 10} ${head.y - 8}, ${head.x - 2} ${head.y - 8}, ${head.x - 14} ${head.y - 10} Z" fill="${cHair}"/>
           <circle cx="${head.x - 8}" cy="${head.y - 2}" r="2" fill="#1e293b"/>
           <path d="M ${head.x - 12} ${head.y + 6} Q ${head.x - 8} ${head.y + 9} ${head.x - 4} ${head.y + 6}" fill="none" stroke="#9a3412" stroke-width="1.6" stroke-linecap="round"/>
-
-          <!-- Arm (Hand on Waist) -->
           <path d="M ${shldr.x + 4} ${shldr.y + 5} L ${elbow.x} ${elbow.y} L ${hand.x} ${hand.y}"
                 fill="none" stroke="${cSkin}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M ${shldr.x + 4} ${shldr.y + 5} L ${lerp(shldr.x + 4, elbow.x, 0.45)} ${lerp(shldr.y + 5, elbow.y, 0.45)}"
@@ -1868,9 +1886,6 @@
       els.bubbleText.setAttribute('y', clampedY + 20);
     }
 
-    /**
-     * 呼吸エフェクト（膨らむ・縮むオーラと色）を更新
-     */
     function updateBreathVisuals(breathType, progress) {
       const isInhale = breathType === 'inhale';
       const color = isInhale ? '#0d9488' : '#ea580c';
@@ -1882,7 +1897,6 @@
       els.bubbleBg.setAttribute('stroke', color);
       els.bubbleText.setAttribute('fill', darkColor);
 
-      // 吸う時は膨らみ、吐く時は縮む
       const breathRatio = isInhale ? progress : (1 - progress);
       const outerR = lerp(52, 108, breathRatio);
       const ringR  = lerp(36, 86, breathRatio);
@@ -1910,7 +1924,7 @@
     function popCountNumber(val) {
       els.dispCount.textContent = val;
       els.dispCount.classList.remove('pop');
-      void els.dispCount.offsetWidth; // trigger reflow
+      void els.dispCount.offsetWidth;
       els.dispCount.classList.add('pop');
     }
 
@@ -1926,11 +1940,22 @@
       els.valRestSec.textContent = `${s.restSec}秒`;
     }
 
+    /**
+     * 下方の「やり方・フォームのポイント」セクションを更新（常に表示）
+     */
     function updateGuideSection() {
       const mode = MODES[state.modeId];
       els.guideTitle.textContent = `${mode.name}のやり方`;
       els.guideRec.textContent = mode.recommended;
-      els.guideList.innerHTML = mode.points.map(p => `<li>${p}</li>`).join('');
+
+      els.guideSteps.innerHTML = mode.steps.map((stepText, idx) => `
+        <li class="guide-step-item">
+          <span class="guide-step-num">${idx + 1}</span>
+          <span>${stepText}</span>
+        </li>
+      `).join('');
+
+      els.guidePoints.innerHTML = mode.points.map(p => `<li>${p}</li>`).join('');
     }
 
     function updateStartButtonUI() {
@@ -1955,14 +1980,53 @@
     // =========================================================================
     // Core Training State Machine & Animation Loop
     // =========================================================================
+    function stopWorkout(keepSpeech = false) {
+      if (state.rafId) {
+        cancelAnimationFrame(state.rafId);
+        state.rafId = null;
+      }
+      if (!keepSpeech) {
+        stopSpeech();
+      }
+    }
+
+    function resetToIdleUI() {
+      const mode = MODES[state.modeId];
+      state.status = 'idle';
+      state.isPaused = false;
+      state.currentSet = 1;
+      state.currentRep = 1;
+      state.phaseIndex = 0;
+      state.lastSpokenSec = -1;
+      state.currentDepth = mode.startDepth;
+
+      setBodyPhaseClass('inhale');
+      els.dispPhaseBadge.textContent = '待機中';
+      els.breathText.textContent = '準備ができたらスタート';
+      els.arrowIndicator.classList.remove('visible');
+      els.svgBreathBubble.setAttribute('opacity', '0');
+      els.finishBanner.classList.remove('visible');
+      els.btnSkip.classList.remove('visible');
+
+      els.dispCount.textContent = state.settings.phaseSec;
+      els.dispUnit.textContent = '秒 / 1フェーズ';
+      els.dispInstTitle.textContent = 'スタートを押して開始';
+      els.dispInstSub.textContent = '3秒の準備カウント後に始まります';
+      setRingProgress(0);
+
+      renderCharacter(state.modeId, mode.startDepth);
+      updateBreathVisuals('inhale', 0.35);
+      updateStatusDisplay();
+      updateStartButtonUI();
+    }
+
     function selectMode(modeId, shouldSave = true) {
       if (!MODES[modeId]) return;
-      stopWorkout(true);
+      stopWorkout(false);
 
       state.modeId = modeId;
       const mode = MODES[modeId];
 
-      // 種目ごとの保存済み設定があれば復元、なければデフォルト推奨値を使用
       const savedForMode = state.savedPerMode[modeId];
       state.settings = savedForMode ? { ...savedForMode } : getModeDefaults(modeId);
       state.currentDepth = mode.startDepth;
@@ -1977,6 +2041,75 @@
       if (shouldSave) {
         saveData(false);
       }
+    }
+
+    function startPrepPhase() {
+      stopWorkout(false);
+      const mode = MODES[state.modeId];
+
+      state.status = 'prep';
+      state.isPaused = false;
+      state.currentSet = 1;
+      state.currentRep = 1;
+      state.phaseIndex = 0;
+      state.lastSpokenSec = -1;
+      state.phaseStartTime = performance.now();
+      state.totalWorkoutStartTime = state.phaseStartTime;
+      state.pausedElapsed = 0;
+
+      setBodyPhaseClass('prep');
+      els.finishBanner.classList.remove('visible');
+      els.btnSkip.classList.remove('visible');
+      els.dispPhaseBadge.textContent = '準備カウント';
+      els.breathText.textContent = 'フォームを整えてください';
+      els.arrowIndicator.classList.remove('visible');
+      els.svgBreathBubble.setAttribute('opacity', '0');
+      els.dispUnit.textContent = 'まもなく開始';
+      els.dispInstTitle.textContent = '準備してください';
+      els.dispInstSub.textContent = mode.id === 'chair'
+        ? 'イスに浅く腰かけ、両手をひざにつきます'
+        : 'ひざを少し緩めてスタンバイしましょう';
+
+      renderCharacter(state.modeId, mode.startDepth);
+      updateBreathVisuals('inhale', 0.35);
+      updateStatusDisplay();
+      updateStartButtonUI();
+
+      state.rafId = requestAnimationFrame(loop);
+    }
+
+    function startActivePhase(phaseIdx) {
+      const mode = MODES[state.modeId];
+      const phase = mode.phases[phaseIdx];
+
+      state.status = 'active';
+      state.phaseIndex = phaseIdx;
+      state.phaseStartTime = performance.now();
+      state.pausedElapsed = 0;
+      state.lastSpokenSec = 1;
+
+      setBodyPhaseClass(phase.breath);
+      els.btnSkip.classList.remove('visible');
+      els.dispPhaseBadge.textContent = phase.breath === 'inhale' ? '息を吸う（スー）' : '息を吐く（フー）';
+      els.breathText.textContent = phase.breathShort;
+      els.dispUnit.textContent = `/ ${state.settings.phaseSec} 秒`;
+      els.dispInstTitle.textContent = phase.label;
+      els.dispInstSub.textContent = phase.sub;
+
+      // 方向矢印を更新
+      els.arrowIndicator.classList.add('visible');
+      els.arrowLabel.textContent = phase.arrowText;
+      els.arrowSvg.style.transform = phase.arrowDir === 'up' ? 'rotate(180deg)' : 'rotate(0deg)';
+
+      // 呼吸吹き出しを更新
+      els.bubbleText.textContent = phase.bubble;
+      els.svgBreathBubble.setAttribute('opacity', '1');
+
+      popCountNumber(1);
+      setRingProgress(0);
+      updateStatusDisplay();
+      playPhaseChime(phase.breath);
+      speak(phase.voiceStart, 1.15);
     }
 
     function startRestPhase() {
@@ -2034,9 +2167,6 @@
       speak('お疲れさまでした！全セット完了です。素晴らしいですね！');
     }
 
-    /**
-     * requestAnimationFrame メインループ
-     */
     function loop(now) {
       if (state.isPaused || state.status === 'idle' || state.status === 'finished') {
         return;
@@ -2055,7 +2185,7 @@
           state.lastSpokenSec = countNum;
           popCountNumber(countNum);
           playTickSound(true);
-          if (countNum <= 3) speak(String(countNum), 1.2);
+          speak(String(countNum), 1.2);
         }
 
         if (elapsed >= prepDuration) {
@@ -2068,14 +2198,12 @@
         const mode = MODES[state.modeId];
         const phase = mode.phases[state.phaseIndex];
 
-        // 滑らかな補間でキャラクターを動かす
         const eased = smoothStep(progress);
         state.currentDepth = lerp(phase.fromDepth, phase.toDepth, eased);
         renderCharacter(state.modeId, state.currentDepth);
         updateBreathVisuals(phase.breath, progress);
         setRingProgress(progress);
 
-        // 秒数カウント（1, 2, 3, 4...）
         const currentSec = Math.min(state.settings.phaseSec, Math.floor(elapsed / 1000) + 1);
         if (currentSec !== state.lastSpokenSec && currentSec > 1) {
           state.lastSpokenSec = currentSec;
@@ -2084,18 +2212,14 @@
           speak(String(currentSec), 1.25);
         }
 
-        // フェーズ終了判定
         if (elapsed >= durationMs) {
           if (state.phaseIndex === 0) {
-            // 後半フェーズへ
             startActivePhase(1);
           } else {
-            // 1回完了
             if (state.currentRep < state.settings.reps) {
               state.currentRep += 1;
               startActivePhase(0);
             } else {
-              // 1セット完了
               if (state.currentSet < state.settings.sets) {
                 startRestPhase();
               } else {
@@ -2140,21 +2264,18 @@
     // =========================================================================
     // Event Listeners
     // =========================================================================
-    // Mode Switching
     els.modeBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         selectMode(btn.dataset.mode);
       });
     });
 
-    // Start / Pause / Resume
     els.btnStart.addEventListener('click', () => {
       ensureAudioContext();
 
       if (state.status === 'idle' || state.status === 'finished') {
         startPrepPhase();
       } else if (!state.isPaused) {
-        // 一時停止
         state.isPaused = true;
         state.pausedElapsed = performance.now() - state.phaseStartTime;
         if (state.rafId) {
@@ -2165,7 +2286,6 @@
         els.dispPhaseBadge.textContent = '一時停止中';
         updateStartButtonUI();
       } else {
-        // 再開
         state.isPaused = false;
         state.phaseStartTime = performance.now() - state.pausedElapsed;
         if (state.status === 'active') {
@@ -2181,13 +2301,11 @@
       }
     });
 
-    // Reset
     els.btnReset.addEventListener('click', () => {
       stopWorkout(false);
       resetToIdleUI();
     });
 
-    // Skip Rest
     els.btnSkip.addEventListener('click', () => {
       if (state.status === 'rest') {
         stopSpeech();
@@ -2200,7 +2318,6 @@
       }
     });
 
-    // Audio Toggles
     els.btnSfx.addEventListener('click', () => {
       state.sfxEnabled = !state.sfxEnabled;
       updateAudioButtonsUI();
@@ -2215,7 +2332,6 @@
       saveData(true);
     });
 
-    // Settings Steppers
     els.stepBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         const key = btn.dataset.setting;
@@ -2233,7 +2349,6 @@
       });
     });
 
-    // Reset Current Mode Settings to Default
     els.btnResetMode.addEventListener('click', () => {
       state.settings = getModeDefaults(state.modeId);
       if (state.status === 'idle') {
